@@ -7,7 +7,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip
-        run: unzip -o "$(ls *.zip | head -1)"
+        run: for z in *.zip; do unzip -o "$z"; done
+      - name: Custom icon
+        run: |
+          if [ -f icon.png ]; then
+            mkdir -p Classflow/app/src/main/res/mipmap-xxxhdpi
+            cp icon.png Classflow/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            sed -i 's|@drawable/ic_launcher|@mipmap/ic_launcher|' Classflow/app/src/main/AndroidManifest.xml
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
